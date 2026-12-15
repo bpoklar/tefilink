@@ -1,0 +1,7 @@
+**/.env
+**/config.h
+**/.pio/
+**/node_modules/
+**/dist/
+*.pem
+!*.example.pem
