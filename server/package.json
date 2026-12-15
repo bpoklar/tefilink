@@ -1,0 +1,1 @@
+{"name":"tefilink-server","private":true,"type":"module","scripts":{"start":"bun src/index.ts","test":"bun test"},"devDependencies":{"@types/bun":"^1.2.0"}}
