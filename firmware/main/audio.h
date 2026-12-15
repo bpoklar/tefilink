@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
+// Audio API is owned by the main task; receives fixed 640-byte PCM frames.
 void audioBegin();
 void audioMute(bool mute);
 void audioTick(bool active);

@@ -1,4 +1,5 @@
 #pragma once
+// Copy to config.h (ignored by Git). Each phone must use a distinct ID/token.
 #define DEVICE_ID "A"
 #define DEVICE_TOKEN "replace-with-64-hex-token"
 #define SERVER_URI "wss://phone.example.com/connect"

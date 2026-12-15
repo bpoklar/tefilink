@@ -20,6 +20,8 @@
 #include <cstdlib>
 #include <ctime>
 #include <string>
+// Wi-Fi and WebSocket callbacks execute in separate tasks. Atomics publish flags;
+// queues transfer data to the main task without touching the call state directly.
 static std::atomic<bool> ip(false),setup(false),testing(false),lost(false);
 static std::atomic<uint32_t> testAt(0);
 static uint32_t setupAt=0,retryAt=0;
@@ -35,6 +37,7 @@ static size_t assembled=0;
 static char headers[256];
 static constexpr char TAG[]="network";
 static const char PAGE[]=R"HTML(<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><h1>Tefi Phone setup</h1><p>Enter your 2.4 GHz network.</p><form method="post" action="/save"><input name="ssid" required maxlength="32" placeholder="Wi-Fi name"><p><input name="password" type="password" maxlength="63" placeholder="Password"></p><button>Connect</button></form>)HTML";
+// Decode the browser’s application/x-www-form-urlencoded submission.
 static std::string decode(const std::string& s){
  std::string r;for(size_t i=0;i<s.size();i++){if(s[i]=='+')r+=' ';else if(s[i]=='%'&&i+2<s.size()){char h[]={s[i+1],s[i+2],0};char* end;long v=strtol(h,&end,16);if(*end)return {};r+=(char)v;i+=2;}else r+=s[i];}return r;
 }
@@ -58,10 +61,13 @@ static esp_err_t save(httpd_req_t* r){
  if(xQueueOverwrite(submission,&cfg)!=pdPASS)return ESP_FAIL;
  return httpd_resp_sendstr(r,"Testing Wi-Fi. Setup network closes on success; retry after 20 seconds if it remains.");
 }
+// Only DHCP success marks the station usable for the server connection.
 static void wifiEvent(void*,esp_event_base_t base,int32_t id,void*){
  if(base==IP_EVENT&&id==IP_EVENT_STA_GOT_IP)ip=true;
  if(base==WIFI_EVENT&&id==WIFI_EVENT_STA_DISCONNECTED)ip=false;
 }
+// Assemble bounded messages from callback chunks; overflow of control data forces
+// reconnect so the phone never continues with an unknown call state.
 static void wsEvent(void*,esp_event_base_t,int32_t id,void* arg){
  if(id==WEBSOCKET_EVENT_DISCONNECTED||id==WEBSOCKET_EVENT_ERROR){lost=true;assembled=0;return;}
  if(id!=WEBSOCKET_EVENT_DATA)return;
@@ -73,6 +79,7 @@ static void wsEvent(void*,esp_event_base_t,int32_t id,void* arg){
  memcpy(assembly.data+assembled,e->data_ptr,e->data_len);assembled+=e->data_len;
  if(assembled==assembly.len){if(xQueueSend(inbox,&assembly,0)!=pdPASS&&assembly.opcode==1)lost=true;assembled=0;}
 }
+// Stop and destroy the client from the main task, never its event callback.
 static void closeSocket(){
  if(ws){esp_websocket_client_stop(ws);esp_websocket_client_destroy(ws);ws=nullptr;}
  xQueueReset(inbox);lost=false;onSocketLost();
@@ -95,7 +102,9 @@ void networkBegin(bool erase){
  ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));ESP_ERROR_CHECK(esp_wifi_start());
  if(hasSaved)connectSaved();else startSetup();
 }
+// Setup AP is temporary, password protected and limited to one client.
 void startSetup(){
+ if(setup)return;
  closeSocket();esp_wifi_disconnect();ip=false;testing=false;
  wifi_config_t ap={};snprintf((char*)ap.ap.ssid,sizeof(ap.ap.ssid),"Tefi-Setup-%s",DEVICE_ID);
  memcpy(ap.ap.password,SETUP_PASSWORD,strlen(SETUP_PASSWORD));ap.ap.authmode=WIFI_AUTH_WPA2_PSK;ap.ap.max_connection=1;ap.ap.channel=1;
@@ -105,6 +114,7 @@ void startSetup(){
  u.uri="/save";u.method=HTTP_POST;u.handler=save;ESP_ERROR_CHECK(httpd_register_uri_handler(http,&u));
  setup=true;setupAt=nowMs();
 }
+// Preserve previously working credentials unless the replacement has been tested.
 void stopSetup(){
  if(http){httpd_stop(http);http=nullptr;}xQueueReset(submission);
  setup=false;testing=false;connectSaved();
@@ -113,7 +123,7 @@ bool inSetup(){return setup;}
 bool wifiOnline(){return ip;}
 bool socketOnline(){return ws&&esp_websocket_client_is_connected(ws);}
 void networkStop(){closeSocket();if(http){httpd_stop(http);http=nullptr;}esp_wifi_stop();}
-bool sendText(const char* text){return socketOnline()&&esp_websocket_client_send_text(ws,text,strlen(text),pdMS_TO_TICKS(100))>=0;}
+bool sendText(const char* text){return socketOnline()&&esp_websocket_client_send_text(ws,text,strlen(text),pdMS_TO_TICKS(100))==(int)strlen(text);}
 bool sendBinary(const uint8_t* data,size_t len){return socketOnline()&&esp_websocket_client_send_bin(ws,(const char*)data,len,pdMS_TO_TICKS(5))==(int)len;}
 void networkTick(){
  auto now=nowMs();
@@ -121,6 +131,7 @@ void networkTick(){
   if(xQueueReceive(submission,&candidate,0)==pdPASS){
    esp_wifi_disconnect();ip=false;esp_wifi_set_config(WIFI_IF_STA,&candidate);testing=true;testAt=now;esp_wifi_connect();
   }
+  // Require matching SSID and acquired IP before persisting candidate credentials.
   if(testing&&ip){
    wifi_ap_record_t a={};
    if(esp_wifi_sta_get_ap_info(&a)==ESP_OK&&strncmp((char*)a.ssid,(char*)candidate.sta.ssid,32)==0){
@@ -133,6 +144,7 @@ void networkTick(){
  if(!ip){if(ws)closeSocket();if(hasSaved&&now-retryAt>15000)connectSaved();return;}
  if(lost){closeSocket();retryAt=now;}
  if(!ws){
+  // SNTP is required before certificate expiry/validity checks; never skip TLS validation.
   if(now-retryAt<3000)return;
   if(!ALLOW_INSECURE_WS&&strncmp(SERVER_URI,"wss://",6)!=0)return;
   if(strncmp(SERVER_URI,"wss://",6)==0&&time(nullptr)<1700000000){
@@ -143,5 +155,7 @@ void networkTick(){
   ws=esp_websocket_client_init(&c);retryAt=now;
   if(ws){esp_websocket_register_events(ws,WEBSOCKET_EVENT_ANY,wsEvent,nullptr);if(esp_websocket_client_start(ws)!=ESP_OK)closeSocket();}
  }
- Frame f;for(int i=0;i<8&&xQueueReceive(inbox,&f,0)==pdPASS;i++)onSocketMessage(f.opcode,f.data,f.len);
+ // Drop queued frames on disconnect, even if an event arrives during this loop.
+ Frame f;for(int i=0;i<8&&!lost&&xQueueReceive(inbox,&f,0)==pdPASS;i++)onSocketMessage(f.opcode,f.data,f.len);
+ if(lost){closeSocket();retryAt=nowMs();}
 }

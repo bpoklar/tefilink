@@ -1,6 +1,7 @@
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
+// Main-task-only network API; callbacks communicate through bounded queues.
 void networkBegin(bool erase);
 void networkTick();
 void startSetup();
