@@ -17,6 +17,8 @@ Record actual results before proceeding to the next stage. Nothing is marked pas
 
 - [ ] Build and start Docker Compose; verify local /health.
 - [ ] Verify remote HTTPS /health and valid TLS chain.
+- [ ] For Cloudflare Tunnel, verify the published route reaches the correct private origin and both phones authenticate over WSS without an interactive login.
+- [ ] Leave both phones idle for several hours; verify an incoming call still rings, then test reconnection and call-state reset after restarting cloudflared.
 - [ ] Verify authentication, invalid tokens, duplicate devices, malformed messages.
 - [ ] Provision Wi-Fi using setup AP and manual 192.168.4.1 page.
 - [ ] Test wrong password, cancellation, timeout, stored credentials and boot reset.

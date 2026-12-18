@@ -30,7 +30,7 @@ flowchart LR
  B[Phone B / ESP32-C6] <-->|WSS via home Wi-Fi| S
 ```
 
-The server authenticates two fixed peers, controls call state and relays audio only after a call is accepted. No recordings or automatic answering. Both phones initiate outbound connections; no incoming ports are needed at either home. TLS protects transport to the trusted server, not end-to-end encryption.
+The server authenticates two fixed peers, controls call state and relays audio only after a call is accepted. No recordings or automatic answering. Both phones initiate outbound connections; no incoming ports are needed at either home. TLS protects transport to the trusted server, not end-to-end encryption. The recommended deployment uses [Cloudflare Tunnel](server/README.md#2-configure-secure-access-with-cloudflare-tunnel) so no inbound router ports are needed; Cloudflare terminates public TLS and is a trusted intermediary.
 
 | Control | Function |
 |---|---|
