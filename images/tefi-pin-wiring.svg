@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1700" viewBox="0 0 1540 1700">
+<title>Tefi Phone — pin-level wiring diagram</title>
+<desc>Module pinouts and net labels matching the user photographs and current firmware. Adult supervised prototype only.</desc>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#162b3b} .mono{font-family:DejaVu Sans Mono,monospace}</style>
+<rect x="0" y="0" width="1540" height="1700" rx="0" fill="#f1f5f8" stroke="none" stroke-width="2"/>
+<text x="32" y="54" font-size="39" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">TEFI PHONE  /  PIN-LEVEL WIRING</text>
+<text x="34" y="90" font-size="23" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">ESP32-C6 Super Mini  •  v1 breadboard prototype  •  actual module silkscreen labels</text>
+<rect x="28" y="114" width="1484" height="356" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="52" y="153" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">1  ESP32-C6 Super Mini</text>
+<text x="52" y="182" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Component side facing you, USB-C on the right — read pins from left to right. Grey = unused.</text>
+<rect x="130" y="252" width="1215" height="110" rx="12" fill="#20343b" stroke="#152c36" stroke-width="2"/>
+<rect x="1345" y="269" width="96" height="72" rx="8" fill="#b6c1ca" stroke="#667784" stroke-width="2"/>
+<text x="1393" y="310" font-size="17" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">USB-C</text>
+<rect x="153" y="277" width="125" height="52" rx="6" fill="#913c3f" stroke="#b8a4a0" stroke-width="2"/>
+<text x="215" y="309" font-size="15" font-weight="700" fill="#ffffff" style="fill:#ffffff" text-anchor="middle">ANTENNA</text>
+<rect x="650" y="270" width="156" height="70" rx="7" fill="#111a22" stroke="#63717e" stroke-width="2"/>
+<text x="728" y="311" font-size="20" font-weight="700" fill="#ffffff" style="fill:#ffffff" text-anchor="middle">ESP32-C6</text>
+<rect x="1164" y="261" width="38" height="27" rx="5" fill="#8796a1" stroke="#a6b0bb" stroke-width="2"/>
+<text x="1210" y="280" font-size="15" font-weight="600" fill="#ffffff" style="fill:#ffffff" text-anchor="start">BOOT</text>
+<rect x="1164" y="316" width="38" height="27" rx="5" fill="#8796a1" stroke="#a6b0bb" stroke-width="2"/>
+<text x="1210" y="335" font-size="15" font-weight="600" fill="#ffffff" style="fill:#ffffff" text-anchor="start">RESET</text>
+<circle cx="183" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M183 248 L183 236" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="183" y="230" font-size="22" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">7</text>
+<text x="183" y="207" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">BLUE LED</text>
+<circle cx="306" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M306 248 L306 236" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<text x="306" y="230" font-size="22" font-weight="700" fill="#18784d" style="fill:#18784d" text-anchor="middle">6</text>
+<text x="306" y="207" font-size="16" font-weight="600" fill="#18784d" style="fill:#18784d" text-anchor="middle">GREEN LED</text>
+<circle cx="429" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M429 248 L429 236" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="429" y="230" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">5</text>
+<text x="429" y="207" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="552" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M552 248 L552 236" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="552" y="230" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">4</text>
+<text x="552" y="207" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="675" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M675 248 L675 236" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="675" y="230" font-size="22" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">3</text>
+<text x="675" y="207" font-size="16" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">RED LED</text>
+<circle cx="798" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M798 248 L798 236" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="798" y="230" font-size="22" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">2</text>
+<text x="798" y="207" font-size="16" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">END</text>
+<circle cx="921" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M921 248 L921 236" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<text x="921" y="230" font-size="22" font-weight="700" fill="#18784d" style="fill:#18784d" text-anchor="middle">1</text>
+<text x="921" y="207" font-size="16" font-weight="600" fill="#18784d" style="fill:#18784d" text-anchor="middle">CALL</text>
+<circle cx="1044" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1044 248 L1044 236" fill="none" stroke="#a85a10" stroke-width="3" stroke-linecap="round"/>
+<text x="1044" y="230" font-size="22" font-weight="700" fill="#a85a10" style="fill:#a85a10" text-anchor="middle">0</text>
+<text x="1044" y="207" font-size="16" font-weight="600" fill="#a85a10" style="fill:#a85a10" text-anchor="middle">BAT ADC</text>
+<circle cx="1167" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1167 248 L1167 236" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="1167" y="230" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">RX</text>
+<text x="1167" y="207" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="1290" cy="261" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1290 248 L1290 236" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<text x="1290" y="230" font-size="22" font-weight="700" fill="#7939a3" style="fill:#7939a3" text-anchor="middle">TX</text>
+<text x="1290" y="207" font-size="16" font-weight="600" fill="#7939a3" style="fill:#7939a3" text-anchor="middle">MUTE / 16</text>
+<circle cx="183" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M183 366 L183 378" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="183" y="400" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">8</text>
+<text x="183" y="423" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="306" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M306 366 L306 378" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="306" y="400" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">9</text>
+<text x="306" y="423" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="429" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M429 366 L429 378" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="429" y="400" font-size="22" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">14</text>
+<text x="429" y="423" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">AMP DIN</text>
+<circle cx="552" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M552 366 L552 378" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="552" y="400" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">15</text>
+<text x="552" y="423" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<circle cx="675" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M675 366 L675 378" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="675" y="400" font-size="22" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">18</text>
+<text x="675" y="423" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">WS / LRC</text>
+<circle cx="798" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M798 366 L798 378" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="798" y="400" font-size="22" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">19</text>
+<text x="798" y="423" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">SCK / BCLK</text>
+<circle cx="921" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M921 366 L921 378" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="921" y="400" font-size="22" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">20</text>
+<text x="921" y="423" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">MIC SD</text>
+<circle cx="1044" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1044 366 L1044 378" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="1044" y="400" font-size="22" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">3V3</text>
+<text x="1044" y="423" font-size="16" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">3.3 V*</text>
+<circle cx="1167" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1167 366 L1167 378" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="1167" y="400" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">GND</text>
+<text x="1167" y="423" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">GND</text>
+<circle cx="1290" cy="353" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<path d="M1290 366 L1290 378" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="1290" y="400" font-size="22" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">5V</text>
+<text x="1290" y="423" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">—</text>
+<text x="53" y="453" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">* External 3V3 feed requires board-regulator isolation/backfeed verification. Leave ESP battery pads and 5V unused in battery mode.</text>
+<rect x="28" y="488" width="730" height="497" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="52" y="527" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">2  INMP441 microphone</text>
+<text x="52" y="556" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Pin side, orientation as in your close-up.</text>
+<circle cx="385" cy="728" r="128" fill="#25353b" stroke="#e0bc79" stroke-width="7"/>
+<circle cx="315" cy="651" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="330" y="657" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">L/R</text>
+<path d="M304 651 L110 651" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="110" y="640" font-size="20" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="start">GND</text>
+<circle cx="315" cy="728" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="330" y="734" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">WS</text>
+<path d="M304 728 L110 728" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="110" y="717" font-size="20" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO18</text>
+<circle cx="315" cy="805" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="330" y="811" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">SCK</text>
+<path d="M304 805 L110 805" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="110" y="794" font-size="20" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO19</text>
+<circle cx="455" cy="651" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="440" y="657" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="end">GND</text>
+<path d="M466 651 L660 651" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="660" y="640" font-size="20" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="end">GND</text>
+<circle cx="455" cy="728" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="440" y="734" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="end">VDD</text>
+<path d="M466 728 L660 728" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="660" y="717" font-size="20" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="end">3V3</text>
+<circle cx="455" cy="805" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="440" y="811" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="end">SD</text>
+<path d="M466 805 L660 805" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="660" y="794" font-size="20" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="end">GPIO20</text>
+<text x="385" y="870" font-size="18" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">L/R = GND selects left audio slot</text>
+<text x="54" y="919" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">100 kΩ: SD → GND, unless already fitted.</text>
+<text x="54" y="949" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">100 nF: VDD → GND, close to the microphone.</text>
+<rect x="782" y="488" width="730" height="497" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="806" y="527" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">3  MAX98357A amplifier</text>
+<text x="806" y="556" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Component side, speaker pads on the right.</text>
+<rect x="1030" y="578" width="286" height="289" rx="8" fill="#205a83" stroke="#164365" stroke-width="2"/>
+<circle cx="1044" cy="604" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="609" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">LRC</text>
+<path d="M1032 604 L810 604" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="595" font-size="18" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO18</text>
+<circle cx="1044" cy="642" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="647" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">BCLK</text>
+<path d="M1032 642 L810 642" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="633" font-size="18" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO19</text>
+<circle cx="1044" cy="680" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="685" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">DIN</text>
+<path d="M1032 680 L810 680" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="671" font-size="18" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO14</text>
+<circle cx="1044" cy="718" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="723" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">GAIN</text>
+<text x="810" y="709" font-size="18" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">NC (default)</text>
+<circle cx="1044" cy="756" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="761" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">SD</text>
+<path d="M1032 756 L810 756" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="747" font-size="18" font-weight="600" fill="#7939a3" style="fill:#7939a3" text-anchor="start">Q1 collector</text>
+<circle cx="1044" cy="794" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="799" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">GND</text>
+<path d="M1032 794 L810 794" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="785" font-size="18" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">GND</text>
+<circle cx="1044" cy="832" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1062" y="837" font-size="18" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="start">VIN</text>
+<path d="M1032 832 L810 832" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="810" y="823" font-size="18" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">VBAT_SW</text>
+<rect x="1177" y="630" width="65" height="58" rx="5" fill="#172a39" stroke="#9eb9c4" stroke-width="2"/>
+<text x="1209" y="663" font-size="15" font-weight="600" fill="#fff" style="fill:#fff" text-anchor="middle">AMP</text>
+<circle cx="1295" cy="682" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1278" y="687" font-size="22" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="end">−</text>
+<circle cx="1295" cy="747" r="8" fill="#192b3b" stroke="#f1c778" stroke-width="4"/>
+<text x="1278" y="752" font-size="22" font-weight="700" fill="#fff" style="fill:#fff" text-anchor="end">+</text>
+<path d="M1306 682 H1350 V696 H1380" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1306 747 H1350 V733 H1380" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1380" y="690" width="32" height="49" rx="3" fill="#fff" stroke="#465b6b" stroke-width="2"/>
+<path d="M1412 690 L1450 666 V763 L1412 739" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1417" y="800" font-size="17" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">4 Ω / 3 W</text>
+<text x="808" y="909" font-size="18" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">Speaker − and + go only to speaker terminals.</text>
+<text x="808" y="939" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">470 µF + 100 nF: VIN → GND (observe polarity).</text>
+<rect x="28" y="1003" width="1484" height="322" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="52" y="1042" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">4  Battery and power</text>
+<text x="52" y="1071" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Repeat net names are electrical connections. VBAT_SW is switched protected cell voltage; GND = charger OUT−.</text>
+<rect x="52" y="1114" width="190" height="103" rx="12" fill="#f5e4ef" stroke="#9c6790" stroke-width="2"/>
+<text x="147" y="1144" font-size="20" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">Samsung 35E</text>
+<text x="147" y="1171" font-size="17" font-weight="400" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">18650 / holder</text>
+<text x="224" y="1134" font-size="23" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">+</text>
+<text x="226" y="1201" font-size="23" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">−</text>
+<rect x="445" y="1088" width="280" height="167" rx="9" fill="#e1eff8" stroke="#3a709a" stroke-width="2"/>
+<text x="585" y="1118" font-size="21" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">TP4056 protected</text>
+<text x="585" y="1142" font-size="17" font-weight="400" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">USB-C 5 V charge</text>
+<text x="455" y="1168" font-size="19" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">B+</text>
+<text x="455" y="1224" font-size="19" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">B−</text>
+<text x="714" y="1168" font-size="19" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="end">OUT+</text>
+<text x="714" y="1224" font-size="19" font-weight="700" fill="#465b6b" style="fill:#465b6b" text-anchor="end">OUT−</text>
+<path d="M242 1131 H260 V1162 H280" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="1151" width="110" height="23" rx="2" fill="#fff" stroke="#b52e35" stroke-width="2"/>
+<text x="335" y="1141" font-size="17" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">F1 fuse*</text>
+<path d="M390 1162 L445 1162" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<path d="M242 1194 H265 V1218 H445" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M725 1162 L755 1162" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<circle cx="755" cy="1162" r="4" fill="#b52e35"/>
+<path d="M755 1162 L802 1140" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<circle cx="825" cy="1162" r="4" fill="#b52e35"/>
+<path d="M825 1162 L915 1162" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="791" y="1128" font-size="17" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">S1 ON/OFF</text>
+<circle cx="900" cy="1162" r="5" fill="#b52e35"/>
+<path d="M900 1162 V1099 H1195" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1195" y="1090" font-size="17" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="end">VBAT_SW → amp VIN + ADC divider</text>
+<rect x="915" y="1132" width="290" height="111" rx="9" fill="#e7e9ed" stroke="#637385" stroke-width="2"/>
+<text x="1060" y="1160" font-size="19" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">TPS63020 module</text>
+<text x="1060" y="1187" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">verify OUT = 3.30 V</text>
+<text x="925" y="1217" font-size="16" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">VIN / GND</text>
+<text x="1195" y="1217" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="end">OUT / GND</text>
+<path d="M725 1218 H875 V1262 H1260" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M966 1243 V1262" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1158 1243 V1262" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="966" cy="1262" r="5" fill="#465b6b"/>
+<circle cx="1158" cy="1262" r="5" fill="#465b6b"/>
+<path d="M1260 1262 L1260 1270" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M1247 1270 L1273 1270" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M1252 1276 L1268 1276" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M1256 1282 L1264 1282" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="1287" y="1270" font-size="18" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">GND</text>
+<path d="M1205 1162 L1468 1162" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="1470" y="1149" font-size="18" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="end">3V3 → ESP* + mic</text>
+<text x="54" y="1304" font-size="18" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">* Fuse close to cell; preliminary 2 A, verify rating. Charge only with S1 OFF. Do not join B− to OUT− externally.</text>
+<rect x="28" y="1343" width="500" height="329" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="52" y="1382" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">5  Buttons and LEDs</text>
+<text x="52" y="1411" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Separate switches; internal pull-ups.</text>
+<text x="54" y="1445" font-size="18" font-weight="700" fill="#18784d" style="fill:#18784d" text-anchor="start">GPIO1</text>
+<path d="M142 1440 L190 1440" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="190" cy="1440" r="4" fill="#18784d"/>
+<path d="M190 1440 L229 1423" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="249" cy="1440" r="4" fill="#18784d"/>
+<path d="M249 1440 L272 1440" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M272 1440 L272 1448" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M259 1448 L285 1448" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M264 1454 L280 1454" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M268 1460 L276 1460" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="300" y="1445" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">CALL / green</text>
+<text x="54" y="1488" font-size="18" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">GPIO2</text>
+<path d="M142 1483 L190 1483" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<circle cx="190" cy="1483" r="4" fill="#b52e35"/>
+<path d="M190 1483 L229 1466" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<circle cx="249" cy="1483" r="4" fill="#b52e35"/>
+<path d="M249 1483 L272 1483" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M272 1483 L272 1491" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M259 1491 L285 1491" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M264 1497 L280 1497" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M268 1503 L276 1503" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="300" y="1488" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">END / red</text>
+<text x="54" y="1554" font-size="18" font-weight="700" fill="#18784d" style="fill:#18784d" text-anchor="start">GPIO6</text>
+<path d="M142 1549 L154 1549" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<rect x="154" y="1541" width="82" height="16" rx="1" fill="#fff" stroke="#18784d" stroke-width="2"/>
+<path d="M236 1549 L248 1549" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<text x="195.0" y="1535" font-size="16" font-weight="600" fill="#18784d" style="fill:#18784d" text-anchor="middle">330 Ω</text>
+<path d="M248 1549 L273 1549" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<path d="M273 1539 L273 1559 L292 1549 Z" fill="none" stroke="#18784d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 1538 L295 1560" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<path d="M295 1549 L328 1549" fill="none" stroke="#18784d" stroke-width="3" stroke-linecap="round"/>
+<path d="M328 1549 L328 1557" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M315 1557 L341 1557" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M320 1563 L336 1563" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M324 1569 L332 1569" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="360" y="1554" font-size="18" font-weight="600" fill="#18784d" style="fill:#18784d" text-anchor="start">green</text>
+<text x="54" y="1596" font-size="18" font-weight="700" fill="#1665a7" style="fill:#1665a7" text-anchor="start">GPIO7</text>
+<path d="M142 1591 L154 1591" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<rect x="154" y="1583" width="82" height="16" rx="1" fill="#fff" stroke="#1665a7" stroke-width="2"/>
+<path d="M236 1591 L248 1591" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<text x="195.0" y="1577" font-size="16" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="middle">330 Ω</text>
+<path d="M248 1591 L273 1591" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<path d="M273 1581 L273 1601 L292 1591 Z" fill="none" stroke="#1665a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 1580 L295 1602" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<path d="M295 1591 L328 1591" fill="none" stroke="#1665a7" stroke-width="3" stroke-linecap="round"/>
+<path d="M328 1591 L328 1599" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M315 1599 L341 1599" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M320 1605 L336 1605" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M324 1611 L332 1611" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="360" y="1596" font-size="18" font-weight="600" fill="#1665a7" style="fill:#1665a7" text-anchor="start">blue</text>
+<text x="54" y="1638" font-size="18" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">GPIO3</text>
+<path d="M142 1633 L154 1633" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<rect x="154" y="1625" width="82" height="16" rx="1" fill="#fff" stroke="#b52e35" stroke-width="2"/>
+<path d="M236 1633 L248 1633" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="195.0" y="1619" font-size="16" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">330 Ω</text>
+<path d="M248 1633 L273 1633" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<path d="M273 1623 L273 1643 L292 1633 Z" fill="none" stroke="#b52e35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 1622 L295 1644" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<path d="M295 1633 L328 1633" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<path d="M328 1633 L328 1641" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M315 1641 L341 1641" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M320 1647 L336 1647" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M324 1653 L332 1653" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="360" y="1638" font-size="18" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">red</text>
+<rect x="546" y="1343" width="466" height="329" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="570" y="1382" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">6  Mute (Q1) and ADC</text>
+<text x="570" y="1411" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">2N3904: verify actual E/B/C leads.</text>
+<text x="570" y="1437" font-size="15" font-weight="700" fill="#7939a3" style="fill:#7939a3" text-anchor="start">GPIO16/TX</text>
+<path d="M570 1449 L661 1449" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<path d="M661 1449 L673 1449" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<rect x="673" y="1441" width="84" height="16" rx="1" fill="#fff" stroke="#7939a3" stroke-width="2"/>
+<path d="M757 1449 L769 1449" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<text x="715.0" y="1435" font-size="16" font-weight="600" fill="#7939a3" style="fill:#7939a3" text-anchor="middle">10 kΩ</text>
+<circle cx="769" cy="1449" r="5" fill="#7939a3"/>
+<path d="M769 1449 L798 1449" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round"/>
+<path d="M798 1433 L798 1465" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M798 1438 L826 1420 V1417 H978" fill="none" stroke="#7939a3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="978" y="1438" font-size="16" font-weight="700" fill="#7939a3" style="fill:#7939a3" text-anchor="end">C → AMP SD</text>
+<path d="M798 1460 L826 1478 V1485" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M811 1470 L826 1478 L819 1465" fill="none" stroke="#465b6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M826 1485 L826 1493" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M813 1493 L839 1493" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M818 1499 L834 1499" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M822 1505 L830 1505" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="842" y="1485" font-size="15" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">E</text>
+<text x="780" y="1430" font-size="15" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">B</text>
+<path d="M769 1449 V1473 H727" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="707" y="1464" width="20" height="18" rx="1" fill="#fff" stroke="#465b6b" stroke-width="2"/>
+<path d="M707 1473 L687 1473" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M687 1473 L687 1481" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M674 1481 L700 1481" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M679 1487 L695 1487" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M683 1493 L691 1493" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="718" y="1509" font-size="15" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">100 kΩ B → GND</text>
+<text x="570" y="1534" font-size="16" font-weight="700" fill="#b52e35" style="fill:#b52e35" text-anchor="start">VBAT_SW</text>
+<path d="M570 1566 L582 1566" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<rect x="582" y="1558" width="102" height="16" rx="1" fill="#fff" stroke="#b52e35" stroke-width="2"/>
+<path d="M684 1566 L696 1566" fill="none" stroke="#b52e35" stroke-width="3" stroke-linecap="round"/>
+<text x="633.0" y="1552" font-size="16" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="middle">100 kΩ</text>
+<circle cx="696" cy="1566" r="5" fill="#a85a10"/>
+<path d="M696 1566 L708 1566" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<rect x="708" y="1558" width="108" height="16" rx="1" fill="#fff" stroke="#465b6b" stroke-width="2"/>
+<path d="M816 1566 L828 1566" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="762.0" y="1552" font-size="16" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="middle">100 kΩ</text>
+<path d="M828 1566 L828 1574" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M815 1574 L841 1574" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M820 1580 L836 1580" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M824 1586 L832 1586" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M696 1566 V1605 H970" fill="none" stroke="#a85a10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="970" y="1596" font-size="16" font-weight="700" fill="#a85a10" style="fill:#a85a10" text-anchor="end">GPIO0 / ADC</text>
+<circle cx="741" cy="1605" r="5" fill="#a85a10"/>
+<path d="M741 1605 L741 1620" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M727 1620 L755 1620" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M727 1628 L755 1628" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M741 1628 L741 1640" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M741 1640 L741 1648" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M728 1648 L754 1648" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M733 1654 L749 1654" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<path d="M737 1660 L745 1660" fill="none" stroke="#465b6b" stroke-width="3" stroke-linecap="round"/>
+<text x="765" y="1631" font-size="15" font-weight="400" fill="#162b3b" style="fill:#162b3b" text-anchor="start">100 nF</text>
+<rect x="1030" y="1343" width="482" height="329" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
+<text x="1054" y="1382" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">7  Checks before power</text>
+<text x="1054" y="1411" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Adult-supervised prototype only.</text>
+<text x="1054" y="1430" font-size="17" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">• Verify TPS63020 output with meter.</text>
+<text x="1054" y="1464" font-size="17" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">• Confirm amp SD pull-up and mode.</text>
+<text x="1054" y="1498" font-size="17" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">• 100 µF + 100 nF at ESP 3V3 / GND.</text>
+<text x="1054" y="1532" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• No USB + external 3V3 together.</text>
+<text x="1054" y="1566" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• No raw cell on ESP 3V3 or 5V.</text>
+<text x="1054" y="1600" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• Firmware cutoff is not cell isolation.</text>
+<text x="1054" y="1634" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• Unverified for use by children.</text>
+</svg>

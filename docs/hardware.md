@@ -25,6 +25,18 @@
 | Battery fuse | 1 | 2 A preliminary, validate rating |
 | PCB, wires, PETG enclosure | as needed | Already available |
 
+## Physical pin-level wiring diagram
+
+![Pin-level wiring diagram matching the modules photographed for the first prototype](../images/tefi-pin-wiring.svg)
+
+[Open the full-size wiring diagram](../images/tefi-pin-wiring.svg).
+
+The ESP32 drawing is a component-side view with the USB-C connector at the right. The top header reads `7 6 5 4 3 2 1 0 RX TX`; the bottom reads `8 9 14 15 18 19 20 3V3 GND 5V`. TX is used as GPIO16 (mute), not UART. The other on-board pads are not used in this design.
+
+The photographed TP4056 board has four pads along the left edge, USB-C at right: from top to bottom `OUT-`, `B-`, `B+`, `OUT+`. The TPS63020 breakout has separate `VIN`/`GND` and `OUT`/`GND` pad pairs. Use the printed labels rather than physical position if the board is rotated or differs. It has voltage-selection markings; do not assume the selected output is 3.3 V. Verify the setting and measure the output before connecting the ESP or microphone.
+
+The diagram is a proposed connection plan matched to the photographs and current firmware; it has not been electrically validated. For initial bench tests use ESP USB power, power the mic from the ESP 3V3 output, and use an appropriate separate current-limited amplifier supply with a common ground. Disconnect the external 3V3 regulator and leave the cell circuit isolated while programming over USB.
+
 ## Power wiring
 
 ```mermaid
