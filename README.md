@@ -45,6 +45,10 @@ The server authenticates two fixed peers, controls call state and relays audio o
 
 ## Hardware overview
 
+![Tefi Phone components laid out before assembly](images/hardware-components.webp)
+
+*Parts gathered for the first prototype, before assembly.*
+
 ```mermaid
 flowchart TD
  USB[5 V USB-C] --> CH[TP4056 with DW01A and 8205A]
@@ -71,7 +75,7 @@ See the [hardware guide](docs/hardware.md) for all wiring diagrams, GPIO assignm
 - [docs/hardware.md](docs/hardware.md) — BOM and schematics.
 - [docs/protocol.md](docs/protocol.md) — controls, LED states and wire protocol.
 - [docs/testing.md](docs/testing.md) — validation checklist.
-- [images/](images/) — project photos to be added later.
+- [images/](images/) — project photos and build progress.
 
 ## Current limitations
 
