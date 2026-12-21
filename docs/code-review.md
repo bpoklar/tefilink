@@ -1,21 +1,26 @@
-# Source review
+# Code review and validation status
 
-Reviewed Bun relay and native ESP-IDF firmware. This is a static review, not a successful build or hardware test.
+[Project guide](../README.md) · [Run the tests](testing.md)
 
-## Changes
-- Server: explain authentication, authoritative call state, backpressure and stale call IDs. Handle duplicate dial requests and cancel/reject racing acceptance.
-- Firmware: stop audio locally immediately when ending a call, wait for acknowledgement, recover if it never arrives, and reject malformed authentication tokens.
-- Network: require full control-message writes, ignore queued messages after disconnect, document task ownership and provisioning.
-- Audio: document I2S format, bounded queue, volume cap and experimental voice switching; use 16-bit conversion without the previous extra gain.
-- Controls: document debounce, chords and wrap-safe timing.
-- Battery: request GPIO mute hold in deep sleep. This is not electrical isolation; validate hardware.
+## What changed
 
-## Open issues / testing priorities
-- Compile against ESP-IDF 5.4.x and the pinned WebSocket component; run Bun server and test Docker deployment.
-- Audio timing currently shares the main loop with networking. Under load it may underrun, overrun or drop frames; a dedicated audio task with bounded TX/RX queues is a future improvement. Hardware DMA may retain a short amount of pre-call audio unless explicitly drained at state changes; verify microphone privacy before use.
-- Voice switching is not full AEC. Validate acoustic feedback and actual maximum sound pressure.
-- Validate Wi-Fi credential replacement, AP isolation, certificate verification and WebSocket fragmented-message handling on real devices.
-- Battery mute hold, ADC calibration and remaining sleep current require measurement. No physical undervoltage cutoff is included.
-- No automatic answering or audio recording is intended.
+- **Call handling.** The relay keeps one call per pair. An incoming phone now needs a fresh press of green and a matching server acknowledgement before it can transmit. Holding green before ringing starts cannot answer on release. A stalled request, acceptance or hangup reconnects the socket after five seconds instead of restarting the whole phone.
+- **Audio.** The ESP32 discards the first five complete microphone blocks after acceptance (about 100 ms at 20 ms per block). This covers the four configured DMA descriptors and one in-flight block. It also clears transmitted DMA buffers after use. This trades the first fraction of speech for a guard against stale data. Verify actual behavior with the microphone on a board.
+- **Connectivity.** Clean WebSocket closure, transport failure, oversized messages and loss of queued control data reset the session. Continuation frames and ESP callback chunks are assembled separately with a 2048-byte limit. Late events from an obsolete socket cannot replace an active relay session.
+- **Wi-Fi.** The form and credential submission both check the setup interface. Invalid form escapes are rejected. A password-protected network requires WPA2 or stronger. The saved station configuration is replaced after association and an IP address are confirmed.
+- **Deployment.** The main guide follows the two-VM layout and checks the origin from the connector VM. The Docker build context excludes local settings and tests.
 
-See [test checklist](testing.md).
+## Evidence and limits
+
+| Area | Verification |
+|---|---|
+| Relay handlers | Local tests under Node 24 using simulated sockets. Includes device authentication, rejection, cancellation, simultaneous dial, reconnect, backpressure and audio gating. |
+| Portable C++ | Host tests with GCC and undefined-behavior checks for buttons, form decoding, frame assembly and the capture guard. |
+| Bun and Docker | Still need a Bun run, Compose deployment and live WebSocket upgrade. |
+| ESP32-C6 | Still needs an ESP-IDF 5.4.x build, flashing and hardware tests. No timing, acoustic, RF or battery measurements are implied. |
+
+## Remaining risks
+
+1. Audio and networking share a task. Measure overruns, latency and echo. Voice switching can suppress speech when both people talk. Digital attenuation alone cannot establish safe sound pressure.
+2. The connector-to-relay HTTP hop carries plaintext. The relay and TLS terminator are trusted. Device secrets are compiled into firmware and Wi-Fi credentials are stored in NVS. A Wi-Fi reset does not revoke a device token.
+3. The battery monitor defaults off. Even when enabled, low-voltage sleep leaves external loads connected. Check [power limitations](hardware.md#power-wiring) before any battery work.

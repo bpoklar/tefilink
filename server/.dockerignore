@@ -1,0 +1,5 @@
+# The image needs only the server source. Keep .env and test files off the builder.
+*
+!Dockerfile
+!src/
+!src/**

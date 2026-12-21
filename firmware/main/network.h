@@ -7,6 +7,7 @@ void networkTick();
 void startSetup();
 void stopSetup();
 void networkStop();
+void networkReconnect();
 bool inSetup();
 bool wifiOnline();
 bool socketOnline();

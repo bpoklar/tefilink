@@ -1,99 +1,106 @@
-# Server deployment — Bun on a Proxmox Docker VM
+# TefiLink relay on Proxmox
 
-[Back to project guide](../README.md) · [Firmware setup](../firmware/README.md)
+[Project guide](../README.md) · [Firmware setup](../firmware/README.md) · [Tests](../docs/testing.md)
 
-## 1. Prepare your VM
+This guide uses two VMs. The **Docker VM** hosts Bun. The **connector VM** already runs cloudflared. No additional proxy or tunnel container is needed.
 
-Use your existing Linux Docker VM with Docker Engine, Compose v2, Git and OpenSSL. Run:
+| Example value | Replace with |
+|---|---|
+| `192.168.1.50` | Docker VM's stable private IPv4 address |
+| `192.168.1.20` | cloudflared VM's private IPv4 address, used as the firewall source |
+| `phone.example.com` | Your public hostname on Cloudflare |
+| `18765` | TCP port published on the Docker VM, configurable via `HOST_PORT` |
+
+## 1. Start the relay
+
+On the Docker VM, install Docker Engine with Compose v2, Git, curl and OpenSSL. Clone once and enter the server directory.
 
 ```sh
-docker --version
-docker compose version
 git clone https://github.com/bpoklar/tefilink.git
 cd tefilink/server
-cp .env.example .env
-openssl rand -hex 32
-openssl rand -hex 32
+docker compose version
 ```
 
-Edit .env with two different generated tokens (DEVICE_A_TOKEN and DEVICE_B_TOKEN). Keep them privately; the matching token goes in each phone's firmware configuration. The default Docker VM host port is **18765** (set `HOST_PORT` in `.env` to override it if already in use). Bun stays on port 8080 inside the container, so other containers can also use their own internal port 8080. Keep `BIND_IP=127.0.0.1` for a cloudflared connector or reverse proxy running directly on the same VM.
+If you already cloned the project, enter its `server/` directory and keep your existing `.env` and tokens.
 
-For an existing deployment, add `HOST_PORT=18765` to your existing `.env` (do not overwrite the device tokens), update the tunnel route or reverse proxy upstream, then recreate the container. A previously configured `PORT=8080` can be removed from `.env`; Compose sets the internal port.
+### First installation
+
+Create the private file and generate two independent tokens. This command preserves an existing file.
 
 ```sh
+umask 077
+if [ ! -e .env ]; then
+  cp .env.example .env
+  openssl rand -hex 32
+  openssl rand -hex 32
+fi
 chmod 600 .env
+```
+
+Edit `.env` locally. Paste the first output into `DEVICE_A_TOKEN` and the second into `DEVICE_B_TOKEN`. Save them securely for flashing the matching phones. Never post tokens or share the output of an unredacted `docker compose config`.
+
+Set these two lines using the **Docker VM's own address**. The template defaults to loopback for local testing, which a separate VM cannot reach.
+
+```dotenv
+BIND_IP=192.168.1.50
+HOST_PORT=18765
+```
+
+Before exposing this address, restrict inbound TCP 18765 to the connector VM (example `192.168.1.20`) in the Proxmox VM firewall or an equivalent Docker-aware firewall. Check the rule is active and blocks other clients. Do not forward this port on the internet router. Docker maps the host port to Bun's internal port 8080. Remove a legacy `PORT=8080` line from `.env` if present.
+
+```sh
 docker compose config --quiet
 docker compose up -d --build
 docker compose ps
-curl -f http://127.0.0.1:18765/health
+docker compose port tefilink 8080
 ```
 
-Expected response: ok. This verifies HTTP health only, not calls. View logs using docker compose logs -f (Ctrl+C exits logs without stopping service).
+The last command should print the Docker VM address and published port. On the **cloudflared VM**, test the same address.
 
-## 2. Configure secure access with Cloudflare Tunnel
+```sh
+curl -fsS --max-time 5 http://192.168.1.50:18765/health
+```
 
-TefiLink uses an ordinary HTTP WebSocket upgrade and then streams binary PCM audio and call-control messages over the established connection. Use a Cloudflare Tunnel **HTTP published application route**, not a raw TCP/UDP or SIP service. Both ESP32s use WSS on public port 443. No inbound port forwarding or separate public reverse proxy is required.
+Expect `ok`. If it fails, check the bind address, port and VM firewall before changing the tunnel. A bind to one private IP does not also publish the port on localhost.
 
-### Use an existing cloudflared connector
+## 2. Configure Cloudflare Tunnel
 
-1. Deploy the Bun container and verify its local health check.
-2. In [Cloudflare Zero Trust](https://one.dash.cloudflare.com/), open your existing tunnel (under Networks / Connectors) and add a published application route for a hostname such as `phone.example.com` on your Cloudflare-managed domain.
-3. Choose service type **HTTP** and use the origin that matches where cloudflared runs:
+1. Open the existing tunnel in the [Cloudflare dashboard](https://dash.cloudflare.com/). Add a published application route for your phone hostname.
+2. Set the service type to **HTTP** and the destination to `192.168.1.50:18765` using your Docker VM IP. Leave the path empty so both `/health` and `/connect` reach Bun.
+3. Confirm WebSockets are enabled for the domain. The ESP32 cannot complete browser challenges or interactive Access login. It sends its own bearer token and device ID. Cloudflare Access service-token headers are not implemented.
+4. Test from outside the home network, substituting your hostname.
 
-| cloudflared location | Service URL | Requirements |
-|---|---|---|
-| Directly on the Docker VM | `http://127.0.0.1:18765` | Keep `BIND_IP=127.0.0.1` |
-| Container on the same shared Docker network | `http://tefilink:8080` | Both containers must join that network |
-| Separate VM / host | `http://DOCKER_VM_PRIVATE_IP:18765` | Set `BIND_IP` to the Docker VM private IP and restrict access to the connector |
+```sh
+curl -fsS --max-time 10 https://phone.example.com/health
+curl -sS -o /dev/null -w '%{http_code}\n' https://phone.example.com/connect
+```
 
-Replace placeholders with your real domain and addresses. If the host port is customized, use that port instead of 18765. A connector in a normal Docker bridge network cannot reach the host's loopback address through its own `127.0.0.1`. The same-host service URL also applies to a connector using host networking.
+Expect `ok` then `401`. The second request intentionally omits credentials. A login redirect or HTML challenge will prevent the phones from connecting. These checks cover routing and authentication rejection. Test the actual WebSocket upgrade and audio with both phones.
 
-### Shared Docker network (if cloudflared is a container)
+Use `wss://phone.example.com/connect` on both phones. Keep `ALLOW_INSECURE_WS=0`. The public connection uses port 443. The connector opens the tunnel outbound, so neither home needs incoming router ports.
 
-Use the existing external network of your cloudflared deployment. For example, if that network is named `cloudflare`, add the following to a local Compose override for TefiLink (e.g. `docker-compose.tunnel.yml`):
+**Trust boundary.** Cloudflare terminates public TLS. The HTTP hop between VMs carries device credentials and audio in cleartext. Use a trusted isolated network. If that path is untrusted, configure a verified HTTPS origin before sending real credentials. This project has no end-to-end encryption. The relay keeps state in RAM and does not record calls.
+
+### Other deployments
+
+| Connector location | Origin |
+|---|---|
+| On the Docker host itself | `http://127.0.0.1:18765` with the default bind address |
+| A container on a shared Docker network | `http://tefilink:8080` with both services attached to that network |
+
+For the shared-network case, an optional local `docker-compose.tunnel.yml` can attach TefiLink to an existing network called `cloudflare`. Replace the network name as needed.
 
 ```yaml
 services:
   tefilink:
-    networks:
-      - default
-      - cloudflare
-
+    networks: [default, cloudflare]
 networks:
   cloudflare:
     external: true
     name: cloudflare
 ```
 
-Replace the network name as needed. Ensure the cloudflared service also joins the same network in its own persistent Compose configuration. From the server directory, run:
-
-```sh
-docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build
-```
-
-In this arrangement, the tunnel uses TefiLink's container DNS name and internal port 8080. The loopback-only host port 18765 may remain available for local troubleshooting; it is not needed by the tunnel. Keep using both Compose files for subsequent operations while using this override.
-
-### Cloudflare and device security
-
-- Confirm WebSockets are enabled for the domain (Network settings). Cloudflare supports proxied WebSockets; the tunnel must be online and have outbound access to Cloudflare (TCP/UDP 7844 as required by the connector).
-- Leave the public service on HTTPS/WSS. The HTTP origin is private; Cloudflare terminates public TLS, so it is a trusted intermediary and the audio is not end-to-end encrypted. Do not expose the HTTP origin directly to the internet.
-- TefiLink already authenticates each device with its own bearer token. Do not put an interactive Cloudflare Access login or browser challenge in front of this endpoint without adapting the firmware; the ESP32 cannot complete those challenges. Cloudflare Access service-token authentication would require additional headers and configuration, and is not implemented in the current firmware. Keep the existing unique device tokens secret regardless.
-- Never commit the tunnel token, real device tokens, or local configuration. Do not disable TLS certificate verification on the ESP32.
-- Cloudflare can terminate idle or disrupted WebSockets. The server sends WebSocket pings and the firmware reconnects after disconnects; test incoming calls after long idle periods and after a tunnel restart. An interrupted call is ended, not resumed automatically.
-
-Check from a separate network:
-
-```sh
-curl -f https://phone.example.com/health
-```
-
-Expected response: ok. This verifies the route, not WebSocket audio. Set both phones' `SERVER_URI` to `wss://phone.example.com/connect` in their respective firmware configurations. Neither ESP32 needs cloudflared or WARP.
-
-References: [Cloudflare Tunnel setup](https://developers.cloudflare.com/tunnel/get-started/), [published application routes](https://developers.cloudflare.com/tunnel/concepts/routing/), [WebSockets](https://developers.cloudflare.com/network/websockets/), [Access service tokens](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/).
-
-### Alternative: conventional reverse proxy
-
-If you do not use Cloudflare Tunnel, expose HTTPS only through a trusted reverse proxy. For Caddy running directly on the same VM:
+Use `docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build` and pass both files for subsequent operations. With a conventional reverse proxy instead of a tunnel, preserve WebSocket upgrades and authentication headers. For example, Caddy on the Docker host can use the loopback binding.
 
 ```caddyfile
 phone.example.com {
@@ -101,29 +108,30 @@ phone.example.com {
 }
 ```
 
-For a proxy on another VM, bind TefiLink to its private IP and restrict the host port to the proxy using a network firewall or Docker-aware firewall rules. A container proxy on a shared Docker network can use `tefilink:8080`. Forward HTTPS 443 to the proxy, not the container. Use the actual host port and bind IP in your local health check.
+## 3. Configure and test the phones
 
-For isolated LAN-only testing you can temporarily bind to a private address and use `ws://DOCKER_VM_IP:18765/connect` with disposable tokens, ALLOW_INSECURE_WS=1 in firmware. Never use that setting for real internet calls.
+Follow the [ESP-IDF guide](../firmware/README.md) and [first-call checklist](../docs/testing.md#first-call). A server restart ends the current call. Test both a long idle period and a connector restart before relying on incoming calls.
 
-## 3. Configure the devices
+## Operations
 
-Follow the [native ESP-IDF firmware guide](../firmware/README.md). Phone A uses DEVICE_ID A and DEVICE_A_TOKEN; phone B uses DEVICE_ID B and DEVICE_B_TOKEN. Both use the same WSS URI. ESP-IDF's public certificate bundle validates TLS; accurate time via SNTP is required.
+Run these commands in `server/`. Keep the same host port in the firewall, tunnel and local health check if you change `HOST_PORT`.
 
-## 4. Operations and troubleshooting
-
-| Symptom | Check |
+| Task | Command |
 |---|---|
-| Container exits | Two distinct 64-hex tokens, docker compose logs |
-| Local health fails | Container state, port conflict, HOST_PORT, BIND_IP |
-| Remote health fails | DNS, tunnel status, origin URL, firewall, TLS |
-| Green double flashes | WSS path, device ID/token, TLS and NTP |
-| Second board cannot connect | Distinct device IDs and tokens |
-| Audio stalls | Wi-Fi quality, tunnel reconnects, proxy timeouts, firmware audio timing |
+| See relay logs | `docker compose logs -f tefilink` |
+| Apply a bind address, token or port change | `docker compose up -d` |
+| Update the source and image | `git pull --ff-only && docker compose up -d --build` |
+| Stop the relay | `docker compose down` |
+| Run handler tests with Bun installed | `bun test` |
 
-Update with git pull and docker compose up -d --build. Stop with docker compose down. Rotate exposed tokens in .env and reflash the affected device. Never commit secrets.
+Rotate exposed device tokens in `.env`, recreate the container and reflash the affected phone. The cloudflared tunnel token belongs only on the connector VM.
 
-No database or audio recordings are created. Server state is in memory; restart terminates calls. The relay authenticates both peers but is not end-to-end encrypted. Trust the server operator.
+| Symptom | First checks |
+|---|---|
+| Container exits | Two different 64-character hexadecimal tokens, valid bind IP, available port |
+| HTTP 502 through Cloudflare | Run the private health check on the connector VM. Check origin IP, service type and firewall. |
+| Green double flashes | Check DNS, clock sync, TLS, WSS path, device ID/token and browser challenges |
+| Only one device connects | Ensure the boards have different IDs and matching tokens. Only one socket per ID is allowed. |
+| Calls drop | Review Wi-Fi, tunnel restarts, relay logs and firmware audio timing |
 
-## 5. Validation
-
-Run the [test checklist](../docs/testing.md). No automated server test suite is included yet. A successful health response does not imply the relay or firmware is tested.
+References · [Cloudflare routing](https://developers.cloudflare.com/tunnel/concepts/routing/) · [WebSockets](https://developers.cloudflare.com/network/websockets/) · [Docker published ports](https://docs.docker.com/engine/network/port-publishing/) · [Docker firewall rules](https://docs.docker.com/engine/network/firewall-iptables/)

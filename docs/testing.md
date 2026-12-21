@@ -4,6 +4,29 @@
 
 Record actual results before proceeding to the next stage. Nothing is marked passed until verified.
 
+## Run local tests
+
+From the repository root, use a C++17 compiler and Bun. These tests use dummy credentials and simulated relay sockets. They need no production configuration.
+
+```sh
+(cd server && bun test)
+for test in firmware/test/*_test.cpp; do
+  c++ -std=c++17 -Wall -Wextra -Werror -pedantic -Ifirmware/main "$test" -o /tmp/tefi-test || exit 1
+  /tmp/tefi-test || exit 1
+done
+```
+
+With Node 24 you can also run `node --test server/test/relay.test.mjs`. The two C++ programs exit silently on success. Run an ESP-IDF build separately. See the [review](code-review.md) for what has been verified.
+
+## First call
+
+1. With both phones steady green, press green on A. A should blink blue slowly and B should ring and blink blue rapidly.
+2. Reject on B. Both should stop ringing. Repeat and cancel on A. Repeat once more and leave the phones unanswered for 30 seconds.
+3. Call again and accept with a fresh green press on B. Both blue LEDs should become steady. Speak in turns. Press red on either phone and confirm both return to idle.
+4. Reverse A and B. Power off one device and check the other gives an unavailable tone on the next attempt after the relay detects the disconnect.
+5. On a private test bench, use a distinctive tone before acceptance and silence afterwards. Check that the remote speaker never plays pre-call sound, including on an immediate redial. Verify that holding green before an incoming call and releasing it afterward cannot accept it.
+6. Interrupt the connection during a test call. Verify both phones leave the call, reconnect and require a new explicit answer. Avoid restarting a shared tunnel while other services depend on it.
+
 ## Stage A — USB bench, no battery
 
 - [ ] Inspect actual module markings, polarity, fuse and wiring.
@@ -15,7 +38,7 @@ Record actual results before proceeding to the next stage. Nothing is marked pas
 
 ## Stage B — Server and network
 
-- [ ] Build and start Docker Compose; verify local /health.
+- [ ] Build and start Docker Compose. Check /health from the connector VM using the Docker VM private IP and configured port.
 - [ ] Verify remote HTTPS /health and valid TLS chain.
 - [ ] For Cloudflare Tunnel, verify the published route reaches the correct private origin and both phones authenticate over WSS without an interactive login.
 - [ ] Leave both phones idle for several hours; verify an incoming call still rings, then test reconnection and call-state reset after restarting cloudflared.
@@ -23,8 +46,8 @@ Record actual results before proceeding to the next stage. Nothing is marked pas
 - [ ] Provision Wi-Fi using setup AP and manual 192.168.4.1 page.
 - [ ] Test wrong password, cancellation, timeout, stored credentials and boot reset.
 - [ ] Confirm setup AP is password protected and credential submission is AP-local.
-- [ ] Test ring, accept, reject, cancel, busy, timeout and disconnect from both sides.
-- [ ] Test simultaneous dial, Wi-Fi outages, server restart and reconnect.
+- [ ] Test simultaneous dialing, acceptance, rejection, cancellation, timeout and disconnect from both sides.
+- [ ] Test Wi-Fi outages, server restart and reconnect.
 - [ ] Test calls between two different home networks.
 - [ ] Check audio latency, clipping and echo; voice switching is not full AEC.
 - [ ] Verify no secrets in Git and no audio persistence.

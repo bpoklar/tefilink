@@ -9,3 +9,7 @@ firmware/build/
 firmware/managed_components/
 firmware/sdkconfig
 firmware/sdkconfig.old
+**/.env.*
+!**/.env.example
+server/docker-compose.tunnel.yml
+firmware/build-*/

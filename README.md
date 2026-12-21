@@ -1,57 +1,59 @@
-# Tefi Phone (TefiLink)
+# Tefi Phone · TefiLink
 
-**A private, self-hosted Wi-Fi telephone for kids.**
+A pair of two-button Wi-Fi phones built with ESP32-C6 boards, ESP-IDF and a self-hosted Bun voice relay.
 
-I wanted to give my kid a simple way to talk to his friend without giving him a smartphone. No social media, distractions, subscriptions or calls from strangers. Tefi Phone has two buttons, a microphone, a speaker and a server that I control.
+I wanted my kid to be able to call his friend without giving either of them a smartphone. Green calls or answers. Red declines or hangs up. Each phone can reach only the other phone in the pair, and both families can use their own Wi-Fi.
 
-> **Development prototype:** native ESP-IDF firmware and Bun server are not yet build- or hardware-validated. Adult-supervised bench development only. Do not give the battery-powered prototype to children until its electrical, charging, mechanical and audio safety are verified.
+![Tefi Phone components before assembly](images/hardware-components.webp)
+
+> **Bench prototype.** Start with USB power and keep the battery circuit disconnected. The hardware, sound level, firmware build and two-phone audio path still need validation. Keep this prototype under adult supervision. See [review and limitations](docs/code-review.md).
 
 ## Start here
 
-Follow these steps in order. You do not need to assemble the battery circuit or print the case to start.
+You can test the relay before soldering anything. Use the same wiring for both phones.
 
-| Step | What to do | Guide | Done when |
-|---|---|---|---|
-| 1 | Gather parts and identify your board | [Hardware BOM and pinout](docs/hardware.md#bill-of-materials-per-phone) | Two sets of parts, correct regulator variant |
-| 2 | Wire one USB-powered prototype | [Signal wiring](docs/hardware.md#signal-wiring) | Buttons, LEDs, mic and speaker connected |
-| 3 | Deploy the Bun relay on a Docker VM | [Server deployment](server/README.md) | Health endpoint returns ok; two unique tokens generated |
-| 4 | Install ESP-IDF, configure and flash phone A | [Firmware guide](firmware/README.md) | Firmware boots and setup LED flashes |
-| 5 | Connect phone A to home Wi-Fi | [Wi-Fi setup](firmware/README.md#wi-fi-setup) | Green LED steady |
-| 6 | Repeat for phone B using its own token | [Firmware guide](firmware/README.md) | Both phones online |
-| 7 | Test calling, rejection, cancellation and reconnection | [Controls and protocol](docs/protocol.md), [Test checklist](docs/testing.md) | Calls work between two networks |
-| 8 | Integrate the battery under supervision | [Power wiring and safety](docs/hardware.md#power-wiring) | Measured voltage, current and temperatures within limits |
-| 9 | Design enclosure after measurements | [Enclosure guide](docs/hardware.md#enclosure) | Components secure and acoustically isolated |
+| Step | Guide | What to check |
+|---|---|---|
+| 1 | [Identify the components](docs/hardware.md#bill-of-materials-per-phone) and [open the pin diagram](images/tefi-pin-wiring.svg) | Orient the ESP32 component side up, USB-C to the right. |
+| 2 | [Deploy Bun on the Docker VM](server/README.md#1-start-the-relay) | Generate two device tokens. Check the relay from the cloudflared VM on TCP 18765. |
+| 3 | [Connect Cloudflare Tunnel](server/README.md#2-configure-cloudflare-tunnel) | The public HTTPS health check returns `ok` and an unauthenticated connection gets HTTP 401. |
+| 4 | [Wire one phone for the bench](docs/hardware.md#signal-wiring) | Check grounds, LEDs, buttons, microphone, amplifier and speaker. Leave the cell out. |
+| 5 | [Build and flash phone A](firmware/README.md) and [join Wi-Fi](firmware/README.md#wi-fi-setup) | Steady green means this phone authenticated. |
+| 6 | Repeat for phone B with its own ID, token and setup password | Both phones have steady green LEDs. |
+| 7 | [Make the first call](docs/testing.md#first-call) | Test both directions, rejection, hangup and reconnect. |
+| 8 | [Review power wiring](docs/hardware.md#power-wiring) and [enclosure notes](docs/hardware.md#enclosure) | Validate the power circuit separately before considering battery operation. |
 
 ## How it works
 
 ```mermaid
 flowchart LR
- A[Phone A / ESP32-C6] <-->|WSS via home Wi-Fi| S[Bun relay / Docker / Proxmox]
- B[Phone B / ESP32-C6] <-->|WSS via home Wi-Fi| S
+ A[Phone A] <-->|WSS 443| CF[Cloudflare]
+ B[Phone B] <-->|WSS 443| CF
+ CF <-->|Encrypted tunnel| T[cloudflared VM]
+ T <-->|Private HTTP / WS 18765| S[Bun on Docker VM]
 ```
 
-The server authenticates two fixed peers, controls call state and relays audio only after a call is accepted. No recordings or automatic answering. Both phones initiate outbound connections; no incoming ports are needed at either home. TLS protects transport to the trusted server, not end-to-end encryption. The recommended deployment uses [Cloudflare Tunnel](server/README.md#2-configure-secure-access-with-cloudflare-tunnel) so no inbound router ports are needed; Cloudflare terminates public TLS and is a trusted intermediary.
+Both phones initiate outbound WebSocket connections. The relay authenticates two fixed device IDs, manages ringing and forwards audio only during an accepted call. It keeps call state in memory and does not record audio. There is no public directory or automatic answering.
 
-| Control | Function |
+**Privacy boundary.** Cloudflare terminates public TLS. The example uses plain HTTP between the two VMs, so use an isolated, trusted network and restrict the relay port to the connector. Cloudflare and the relay can access call audio. The project does not provide end-to-end encryption.
+
+## Using the phone
+
+| Control | Action |
 |---|---|
-| Green button | Call / accept |
-| Red button | Reject / cancel / hang up; battery check when idle |
-| Hold both 5 s | Wi-Fi setup when idle |
-| Hold red 8 s | Restart when idle |
-| Hold both at boot 15 s | Clear Wi-Fi credentials |
-| Green LED | Wi-Fi and server |
-| Blue LED | Call |
-| Red LED | Battery |
+| Green | Call the other phone or accept an incoming call |
+| Red | Reject, cancel or hang up. When idle, show battery level if monitoring is enabled. |
+| Both for 5 seconds while idle | Open Wi-Fi setup |
+| Red for 8 seconds while idle | Restart |
+| Both held through the first 15 seconds of boot | Forget saved Wi-Fi, then release both buttons |
+
+Green shows connectivity, blue shows the call state and red shows battery or configuration warnings. See [LED patterns and call protocol](docs/protocol.md).
 
 ## Hardware overview
 
-![Tefi Phone components laid out before assembly](images/hardware-components.webp)
-
-*Parts gathered for the first prototype, before assembly.*
-
 ```mermaid
 flowchart TD
- USB[5 V USB-C] --> CH[TP4056 with DW01A and 8205A]
+ USB[5 V USB-C] --> CH[TP4056 protection board]
  BAT[Samsung 35E 18650] --> F[Battery fuse] --> CH
  CH --> SW[Power switch]
  SW --> REG[TPS63020 3.3 V]
@@ -66,19 +68,14 @@ flowchart TD
  SW --> DIV[100k / 100k ADC divider] --> MCU
 ```
 
-See the [hardware guide](docs/hardware.md) for all wiring diagrams, GPIO assignments, transistor mute circuit, voltage divider, capacitors and BOM.
+Use the [hardware guide](docs/hardware.md) for polarity, mute transistor, capacitor placement and the battery divider. The overview omits ground returns. The low-voltage sleep feature leaves external loads connected.
 
-## Repository map
+## Development
 
-- [firmware/](firmware/) — native ESP-IDF 5.4.x C++ project, FreeRTOS, I2S, ADC, Wi-Fi, HTTP provisioning and WebSocket client. No Arduino or PlatformIO.
-- [server/](server/) — Bun TypeScript call relay, Dockerfile and Compose.
-- [docs/hardware.md](docs/hardware.md) — BOM and schematics.
-- [docs/protocol.md](docs/protocol.md) — controls, LED states and wire protocol.
-- [docs/testing.md](docs/testing.md) — validation checklist.
-- [images/](images/) — project photos and build progress.
+- [Server](server/) includes the Bun relay, Docker Compose file and handler tests.
+- [Firmware](firmware/) contains the ESP-IDF 5.4.x application and portable C++ tests.
+- [Test plan](docs/testing.md) covers local checks, tunnel connectivity, privacy, audio and power.
+- [Code review](docs/code-review.md) records the current test scope and remaining limitations.
+- [Photos and schematics](images/) show the actual prototype parts.
 
-## Current limitations
-
-Voice switching is experimental, not full acoustic echo cancellation. The firmware and server need compilation and integration testing. No standalone hardware undervoltage cutoff is included per the chosen design. TP4056 protection can disconnect below the Samsung cell's specified minimum voltage; firmware shutdown is not electrical isolation. Charge switched off; the module has no proper power path or verified cell temperature monitoring. Validate external 3.3 V injection before using the battery. See [battery safety](docs/hardware.md#power-wiring).
-
-Never commit real device tokens, Wi-Fi credentials, private server addresses or local configuration. OTA, dashboard and recorded voice prompts are future features.
+Keep device tokens, local configuration, firmware binaries and tunnel credentials out of Git.
