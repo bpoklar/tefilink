@@ -21,7 +21,8 @@ You can test the relay before soldering anything. Use the same wiring for both p
 | 5 | [Build and flash phone A](firmware/README.md) and [join Wi-Fi](firmware/README.md#wi-fi-setup) | Steady green means this phone authenticated. |
 | 6 | Repeat for phone B with its own ID, token and setup password | Both phones have steady green LEDs. |
 | 7 | [Make the first call](docs/testing.md#first-call) | Test both directions, rejection, hangup and reconnect. |
-| 8 | [Review power wiring](docs/hardware.md#power-wiring) and [enclosure notes](docs/hardware.md#enclosure) | Validate the power circuit separately before considering battery operation. |
+| 8 | [Wire the rocker switch](docs/hardware.md#wire-the-rocker-switch) and [build the battery divider](docs/hardware.md#battery-adc) | Use two 100 kΩ resistors and one 100 nF ceramic capacitor from the kit. Check for half the switched voltage before connecting GPIO0. |
+| 9 | [Enable monitoring](firmware/README.md#enable-battery-monitoring) and [check battery safety](docs/testing.md#stage-c--supervised-battery-integration) | Test with a current-limited supply before considering battery operation or [enclosure assembly](docs/hardware.md#enclosure). |
 
 ## How it works
 
@@ -68,7 +69,7 @@ flowchart TD
  SW --> DIV[100k / 100k ADC divider] --> MCU
 ```
 
-Use the [hardware guide](docs/hardware.md) for polarity, mute transistor, capacitor placement and the battery divider. The overview omits ground returns. The low-voltage sleep feature leaves external loads connected.
+[Open the switch and divider diagram](images/power-switch-divider.svg) for the actual charger pad order and ground returns. The [hardware guide](docs/hardware.md) covers polarity, the mute transistor and capacitor placement. Monitoring defaults off. Even when enabled, low-voltage sleep leaves external loads connected. Switch off before charging.
 
 ## Development
 

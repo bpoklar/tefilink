@@ -17,11 +17,22 @@ Both buttons held 5 seconds while idle: Wi-Fi provisioning. Red held 8 seconds w
 | Green | solid / slow / double / fast | server online / Wi-Fi connecting / server disconnected / setup |
 | Blue | off / slow / fast / solid | idle / outgoing / incoming / active |
 | Red | off / brief periodic / fast | normal / low / critical |
-| Red | 1–4 flashes on request | approximate charge band |
+| Red | 1–4 flashes on request | approximate voltage band |
 
 Solid green confirms this phone authenticated. It does not indicate whether its friend is online. A low tone after dialing means the other device or relay is unavailable. A steady red LED at boot means the firmware configuration failed validation. Charging LEDs are on the charger module.
 
-With battery monitoring enabled, the red LED gives one flash below 3.50 V, two at 3.50–3.74 V, three at 3.75–3.94 V and four from 3.95 V. These are voltage bands, not percentages. Automatic warnings start at 3.40 V and become rapid at 3.20 V.
+## Battery indicators
+
+After [enabling monitoring](../firmware/README.md#enable-battery-monitoring), tap and release red while idle and outside Wi-Fi setup. Count the red flashes. The phone needs a valid reading first. These bands show voltage under load, so a loud speaker or Wi-Fi activity can change the result.
+
+| Red flashes | Filtered voltage |
+|---:|---|
+| 4 | 3.95 V or above |
+| 3 | At least 3.75 V and below 3.95 V |
+| 2 | At least 3.50 V and below 3.75 V |
+| 1 | Below 3.50 V |
+
+Automatic warnings resume after the flash count. At or below **3.40 V** the red LED pulses briefly every five seconds. At or below **3.20 V** it flashes rapidly. Switch off and recharge. Five consecutive filtered readings at or below **3.00 V** trigger ESP deep sleep. External loads can still drain the cell. With monitoring disabled, the phone gives no battery indication or low-voltage sleep. The charger LEDs work independently.
 
 ## Network protocol
 

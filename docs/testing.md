@@ -54,10 +54,15 @@ With Node 24 you can also run `node --test server/test/relay.test.mjs`. The two 
 
 ## Stage C — Supervised battery integration
 
+Keep the cell and charger disconnected for all simulated voltage checks. Use a current-limited supply in place of the charger output.
+
+- [ ] Verify [switch continuity and wiring](hardware.md#wire-the-rocker-switch) with all power removed. Check for unintended bridges between B− and OUT−.
+- [ ] With GPIO0 disconnected, [test the divider](hardware.md#test-the-divider). Check 3.80 V in gives about 1.90 V at the midpoint and switching off brings it near zero.
 - [ ] Measure 3.3 V regulator separately with current-limited supply.
 - [ ] Verify external 3V3 injection compatibility or isolate onboard regulator.
-- [ ] Calibrate ADC with bench supply and meter; enable BATTERY_MONITOR_ENABLED.
-- [ ] Test low-battery deep sleep at 3.0 V using bench supply, not by overdischarging a real cell.
+- [ ] Power down before connecting GPIO0. [Enable monitoring and reflash](../firmware/README.md#enable-battery-monitoring) with external power isolated. Unplug USB before powering the phone from the bench supply.
+- [ ] Check both VIN pins lose power with S1 off. With S1 on, use a meter at the switched junction and allow time for filtering. At 3.80 V, tap red while idle and expect three flashes. Verify the [other voltage bands](protocol.md#battery-indicators).
+- [ ] Using only the bench supply, check for a brief pulse every five seconds near 3.35 V, rapid flashes near 3.15 V and deep sleep after five filtered readings at or below 3.00 V. Check supply stability and current draw to distinguish sleep from a brownout. Never drain a real cell for this test.
 - [ ] Measure remaining current in deep sleep; it is not electrical isolation.
 - [ ] Verify TP4056 charge termination, temperature and protection with appropriate lab equipment, not deliberate cell shorts.
 - [ ] Verify fuse DC rating and peak current margin.

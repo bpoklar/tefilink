@@ -31,7 +31,7 @@ On PowerShell use `if (!(Test-Path main/config.h)) { Copy-Item main/config.examp
 - DEVICE_TOKEN: matching 64-character hexadecimal token from server .env.
 - SERVER_URI: use your actual public `wss://YOUR_HOSTNAME/connect` on both phones. Replace the example hostname. Port 18765 belongs only to the private VM connection.
 - SETUP_PASSWORD: unique 8–63 byte Wi-Fi setup password for each phone. This is separate from the household Wi-Fi password.
-- BATTERY_MONITOR_ENABLED: leave 0 on USB bench; set 1 only after wiring/calibrating the ADC.
+- Leave `BATTERY_MONITOR_ENABLED` at `0` for USB testing. [Enable monitoring](#enable-battery-monitoring) only after checking the divider.
 - ALLOW_INSECURE_WS: leave 0. For isolated local bench only use 1 and ws:// with disposable tokens.
 
 The firmware contains the device token and setup password. Do not share built binaries. The IDF certificate bundle verifies public TLS roots. SNTP must work before WSS. Never disable certificate validation for internet use. config.h is ignored by Git. The example is enough for compile-only testing, but the firmware refuses placeholder credentials at runtime.
@@ -58,7 +58,20 @@ Steady green means authenticated server ready. If green double flashes, check se
 
 ## 5. Validate calls and battery
 
-Follow [controls and protocol](../docs/protocol.md) and [testing checklist](../docs/testing.md). Current voice switching is experimental, not full AEC. Audio buffers and timing need on-device validation. Battery monitoring is explicitly disabled by default; enabling it requires a connected calibrated divider. Deep sleep at low voltage is NOT a physical cutoff; switch off promptly. Charge switched off.
+Follow [controls and protocol](../docs/protocol.md) and [testing checklist](../docs/testing.md). Current voice switching is experimental, not full AEC. Audio buffers and timing need on-device validation.
+
+### Enable battery monitoring
+
+Monitoring defaults to **off**. A floating GPIO0 can give false low readings and put the phone to sleep. Enable it separately on each phone after the [divider meter test](../docs/hardware.md#test-the-divider).
+
+1. In your local `firmware/main/config.h`, change the existing line to `#define BATTERY_MONITOR_ENABLED 1`. Keep your device ID and credentials unchanged.
+2. With the cell and external supplies disconnected and external 3V3 isolated, [rebuild and flash](#4-build-and-flash) over USB. Disconnect ESP USB before restoring external power.
+3. For the powered test, keep the cell and charger disconnected. Substitute a current-limited supply for OUT+ and OUT− as in the meter test. Now include the verified regulator, divider and phone loads. Start at 3.80 V with enough current for the phone. Check the regulator output and the GPIO0 midpoint under load.
+4. Once idle and outside setup, tap and release red. Expect three flashes near 3.80 V. Compare against the voltage measured at the switch output under load. See [all four bands and warnings](../docs/protocol.md#battery-indicators). Use the [bench checklist](../docs/testing.md#stage-c--supervised-battery-integration) for the low-voltage test.
+
+[The firmware](main/main.cpp) uses ESP-IDF curve-fitting calibration on ADC1 channel 0 at 12 dB attenuation, doubles the midpoint millivolts and smooths readings taken about once per second. It assumes equal resistors. There is no user calibration menu. Check the actual divider ratio with a meter if the bands disagree. Allow readings to settle after changing the supply.
+
+At five consecutive filtered readings at or below 3.00 V, the ESP requests deep sleep. **The amplifier and regulator remain connected.** Switch off promptly and charge only with the rocker off. To return to USB-only tests, set the flag back to `0` and reflash with external power isolated.
 
 ## Source layout
 

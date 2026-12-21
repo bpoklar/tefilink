@@ -177,7 +177,7 @@
 <text x="808" y="939" font-size="18" font-weight="600" fill="#162b3b" style="fill:#162b3b" text-anchor="start">470 µF + 100 nF: VIN → GND (observe polarity).</text>
 <rect x="28" y="1003" width="1484" height="322" rx="12" fill="#fff" stroke="#cbd5df" stroke-width="2"/>
 <text x="52" y="1042" font-size="27" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="start">4  Battery and power</text>
-<text x="52" y="1071" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Repeat net names are electrical connections. VBAT_SW is switched protected cell voltage; GND = charger OUT−.</text>
+<text x="52" y="1071" font-size="17" font-weight="400" fill="#43586b" style="fill:#43586b" text-anchor="start">Functional diagram. See power-switch-divider.svg for pad positions. VBAT_SW = S1 output. GND = OUT−.</text>
 <rect x="52" y="1114" width="190" height="103" rx="12" fill="#f5e4ef" stroke="#9c6790" stroke-width="2"/>
 <text x="147" y="1144" font-size="20" font-weight="700" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">Samsung 35E</text>
 <text x="147" y="1171" font-size="17" font-weight="400" fill="#162b3b" style="fill:#162b3b" text-anchor="middle">18650 / holder</text>
@@ -353,6 +353,6 @@
 <text x="1054" y="1498" font-size="17" font-weight="600" fill="#465b6b" style="fill:#465b6b" text-anchor="start">• 100 µF + 100 nF at ESP 3V3 / GND.</text>
 <text x="1054" y="1532" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• No USB + external 3V3 together.</text>
 <text x="1054" y="1566" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• No raw cell on ESP 3V3 or 5V.</text>
-<text x="1054" y="1600" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• Firmware cutoff is not cell isolation.</text>
+<text x="1054" y="1600" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• Deep sleep leaves loads connected.</text>
 <text x="1054" y="1634" font-size="17" font-weight="600" fill="#b52e35" style="fill:#b52e35" text-anchor="start">• Unverified for use by children.</text>
 </svg>

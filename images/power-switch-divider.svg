@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-labelledby="title desc">
+<title id="title">Tefi Phone • Rocker switch and battery voltage divider</title>
+<desc id="desc">Photo orientation, USB-C down. TP4056 top pads left to right are OUT+, B+, B−, OUT−. OUT+ goes through S1 to TPS63020 VIN, MAX98357A VIN and R1. R1 and R2 are 100 kilohms each. Their junction goes to GPIO0. R2 and C1 connect from that junction to OUT−.</desc>
+<style>
+text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#162b3b;font-size:20px}
+.h{font-weight:bold;font-size:26px}.lead{font-weight:bold;font-size:32px}.s{font-size:17px;fill:#42556a}
+.b{font-weight:bold}.red{fill:#b12536}.green{fill:#006f63}.white{fill:white}
+.panel{fill:white;stroke:#cddae4;stroke-width:2}
+.wire,.gnd,.adc{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wire{stroke:#c42f40}.gnd{stroke:#41576b}.adc{stroke:#00796b}
+.pad{fill:#132e41;stroke:#f6cb80;stroke-width:6}
+</style>
+<rect width="1120" height="960" fill="#eff4f8"/>
+<text x="34" y="52" class="lead">Tefi Phone  /  Switch and battery monitor</text>
+<text x="35" y="87" class="s">Disconnect both USB cables and remove the cell before wiring. Matching labels share a connection.</text>
+<rect x="26" y="115" width="1068" height="409" rx="18" class="panel"/>
+<text x="52" y="159" class="h">1   Find the charger pads</text>
+<text x="52" y="193" class="s">Component side up, USB-C at the bottom</text>
+<rect x="65" y="228" width="342" height="222" rx="12" fill="#105879"/>
+<g text-anchor="middle" class="b">
+<circle cx="109" cy="265" r="14" class="pad"/><circle cx="178" cy="265" r="14" class="pad"/>
+<circle cx="294" cy="265" r="14" class="pad"/><circle cx="363" cy="265" r="14" class="pad"/>
+<text x="109" y="310" class="white">OUT+</text><text x="178" y="310" class="white">B+</text>
+<text x="294" y="310" class="white">B−</text><text x="363" y="310" class="white">OUT−</text>
+<text x="236" y="360" class="white">TP4056</text>
+<circle cx="104" cy="416" r="13" class="pad"/><circle cx="368" cy="416" r="13" class="pad"/>
+<text x="104" y="392" class="white">+</text><text x="368" y="392" class="white">−</text>
+<rect x="173" y="403" width="126" height="66" rx="7" fill="#cedce6"/>
+<text x="236" y="444">USB-C</text></g>
+<text x="236" y="501" text-anchor="middle" class="s">Leave the two lower pads empty.</text>
+<path d="M450 141V499" stroke="#d7e1e9" stroke-width="2"/>
+<text x="480" y="159" class="h">2   Switch the positive wire</text>
+<text x="480" y="193" class="s">S1 • two-terminal rocker shown OFF</text>
+<text x="480" y="273" class="red b">OUT+</text>
+<path class="wire" d="M555 266H623L706 231M727 266H819V377M819 266H861M819 321H861M819 377H861"/>
+<g fill="#c42f40"><circle cx="623" cy="266" r="7"/><circle cx="727" cy="266" r="7"/><circle cx="819" cy="266" r="7"/><circle cx="819" cy="321" r="7"/></g>
+<text x="623" y="300" class="b" text-anchor="middle">1</text><text x="727" y="300" class="b" text-anchor="middle">2</text>
+<text x="819" y="239" text-anchor="middle" class="red b">VBAT_SW</text>
+<text x="876" y="273" class="b">TPS63020 VIN</text>
+<text x="876" y="328" class="b">MAX98357A VIN</text>
+<text x="876" y="384" class="b">R1 below</text>
+<text x="480" y="432" class="s">Both modules use OUT− as ground. Keep B− separate.</text>
+<text x="480" y="464" class="s">Holder + goes through the fuse to B+. Holder − goes to B−.</text>
+<text x="480" y="496" class="s">Use one insulated junction after S1 for all three branches.</text>
+<rect x="26" y="546" width="1068" height="388" rx="18" class="panel"/>
+<text x="52" y="591" class="h">3   Build the divider on your prototype PCB</text>
+<text x="52" y="626" class="s">R1 and R2 halve the voltage. C1 filters noise. Connect GPIO0 only after testing the midpoint.</text>
+<text x="65" y="731" class="red b">VBAT_SW</text>
+<path d="M184 724H240" class="wire"/>
+<rect x="240" y="708" width="134" height="32" fill="#fff2ed" stroke="#c42f40" stroke-width="3"/>
+<text x="307" y="690" class="b" text-anchor="middle">R1 · 100 kΩ</text>
+<path class="adc" d="M374 724H736M465 724V766M645 724V782"/>
+<g fill="#00796b"><circle cx="465" cy="724" r="7"/><circle cx="645" cy="724" r="7"/></g>
+<text x="548" y="690" class="green b" text-anchor="middle">Midpoint</text>
+<rect x="449" y="766" width="32" height="74" fill="#eaf1f5" stroke="#41576b" stroke-width="3"/>
+<text x="427" y="811" class="b" text-anchor="end">R2 · 100 kΩ</text>
+<path d="M617 782H673" class="adc"/>
+<path d="M617 800H673M645 800V872H465V840M465 872H183" class="gnd"/>
+<circle cx="465" cy="872" r="7" fill="#41576b"/>
+<text x="65" y="879" class="b">OUT−</text><text x="694" y="793" class="b">C1 · 100 nF</text>
+<text x="694" y="821" class="s">Ceramic 104</text>
+<rect x="736" y="689" width="308" height="70" rx="10" fill="#def3ed" stroke="#00796b" stroke-width="2"/>
+<text x="890" y="731" class="green b" text-anchor="middle">ESP32-C6  GPIO0</text>
+<text x="52" y="912" class="s">Meter check with black probe on OUT−  •  4.20 V at VBAT_SW should give about 2.10 V at the midpoint.</text>
+</svg>
